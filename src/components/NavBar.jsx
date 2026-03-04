@@ -19,30 +19,33 @@ export default function Navbar() {
         alignItems: "center",
         justifyContent: "space-between",
         padding: "10px 20px",
-        backgroundColor: "red", 
+        backgroundColor: "red",
         color: "#fff",
-       
         gap: "20px",
       }}
     >
-       {/* Logo / Home Link */}
-       <div>
-      <Link to="/" style={{ color: "#fff", textDecoration: "none"}}>Home</Link>
-      <Link to="/favorites" style={{color: "#fff", textDecoration: "none" }}>Favorite Recipes</Link>
-       </div>
-     
+      {/* Logo / Home Link */}
+      <div style={{ display: "flex", gap: "20px" }}>
+        <Link to="/" style={{ color: "#fff", textDecoration: "none" }}>
+          Home
+        </Link>
+        <Link to="/favorites" style={{ color: "#fff", textDecoration: "none" }}>
+          Favorite Recipes
+        </Link>
+      </div>
 
-        {/* Search Form */}
-      <form onSubmit={handleSubmit} style={{ display: "flex", gap: "5px" }}>
-        <input
+      {/* Search Form */}
+      <form onSubmit={handleSubmit} style={{ display: "flex", gap: "5px",alignItems:"center"
         
+       }}>
+        <input
           type="text"
           placeholder="Search recipes..."
           value={queryData}
           onChange={(e) => setQueryData(e.target.value)}
-          style={{  flexGrow: 1, padding: "5px", width: "200px" }}
+          style={{ padding: "5px", width: "220px",borderRadius:"6px",border:"none" }}
         />
-        <button type="submit" style={{ padding: "5px 10px" }}>
+        <button type="submit" style={{ padding: "5px 10px", borderRadius: "6px",border: "none", }}>
           Search
         </button>
       </form>

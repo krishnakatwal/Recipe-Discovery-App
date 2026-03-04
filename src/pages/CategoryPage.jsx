@@ -1,5 +1,6 @@
 import { Link,useParams } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
+import Spinner from "../components/Spinner";
 
 
 export default function CategoryPage() {
@@ -8,7 +9,7 @@ export default function CategoryPage() {
   const { data, loading, error } = useFetch(
     `https://www.themealdb.com/api/json/v1/1/filter.php?c=${strCategory}`,
   );
-  if (loading) return <p>Loading recipes...</p>;
+  if (loading) return <Spinner/>
   if (error) return <p>Error: {error}</p>;
   if (!data) return <p>No recipes found</p>;
 

@@ -8,7 +8,7 @@ import CategoryPage from "./pages/CategoryPage";
 import RecipeDetailsPage from "./pages/RecipeDetailPage";
 import SearchFun from "./pages/SearchFun";
 import FavoritesPage from "./pages/FavoritePage";
-import Navbar from "./components/Navbar";
+import Navbar from "./components/NavBar";
 
 function App() {
   return (

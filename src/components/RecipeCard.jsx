@@ -3,9 +3,7 @@ import { Link } from "react-router-dom";
 export default function RecipeCard({ meal }) {
   return (
     <>
-      <Link to={"/recipe/${meal.idMeal}"}
-      
-      >
+      <Link to={"/recipe/${meal.idMeal}"}>
         <img
           style={{
             width: "100%",
@@ -16,7 +14,7 @@ export default function RecipeCard({ meal }) {
           src={meal.strMealThumb}
           alt={meal.strMeal}
         />
-        <h3>{meal.strMeal}</h3>
+        <h3 style={{padding:"10px"}}>{meal.strMeal}</h3>
       </Link>
     </>
   );

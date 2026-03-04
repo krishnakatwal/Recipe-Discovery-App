@@ -2,6 +2,7 @@ import { useFavorites } from "../context/FavoriteContext";
 import useFetch from "../hooks/useFetch";
 import { Link } from "react-router-dom";
 import RecipeCard from "../components/RecipeCard";
+import Spinner from "../components/Spinner";
 
 export default function FavoritePage() {
   const { favorites } = useFavorites();
@@ -16,7 +17,7 @@ export default function FavoritePage() {
   }
 
   return (
-    <div>
+    <div style={{display:"grid",padding:"20px",gap:"20px"}}>
       {favorites.map((id) => (
         <FavoriteRecipe key={id} id={id} />
       ))}
@@ -24,11 +25,12 @@ export default function FavoritePage() {
   );
 }
 function FavoriteRecipe({ id }) {
+  
   const { data, loading, error } = useFetch(
     `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`,
   );
   if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error loading recipe</p>;
+  if (error) return <Spinner/>
   if (!data?.meals) return null;
 
 
